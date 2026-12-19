@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixelora - Game Store</title>
+  <!-- اربط ملفات CSS و JS هنا -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="logo">Pixelora</a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#featured" class="nav-link active">Store</a></li>
+          <li><a href="#categories" class="nav-link">Categories</a></li>
+          <li><a href="#deals" class="nav-link">Deals</a></li>
+          <li><a href="#new" class="nav-link">New</a></li>
+          <li><a href="#community" class="nav-link">Community</a></li>
+        </ul>
+      </nav>
+
+      <form class="search-form" id="searchForm" role="search">
+        <input type="search" id="searchInput" placeholder="Search games..." aria-label="Search games">
+        <button type="submit" class="btn btn-search">Search</button>
+      </form>
+
+      <div class="user-actions">
+        <button class="btn btn-icon" id="wishlistBtn">Wishlist <span class="badge" id="wishlistCount">0</span></button>
+        <button class="btn btn-icon" id="cartBtn">Cart <span class="badge" id="cartCount">0</span></button>
+        <button class="btn btn-primary" id="loginBtn">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ FEATURED SLIDER ============ -->
+    <section class="featured" id="featured">
+      <div class="container">
+        <h2 class="section-title">Featured &amp; Recommended</h2>
+
+        <div class="slider" id="slider">
+          <button class="slider-btn prev" id="prevBtn" aria-label="Previous">&#10094;</button>
+
+          <div class="slider-track">
+            <article class="slide active">
+              <img src="images/featured-1.svg" alt="Game 1" class="slide-img">
+              <div class="slide-info">
+                <h3 class="game-title">Nebula Rangers</h3>
+                <div class="tags"><span class="tag">Action</span><span class="tag">Sci-Fi</span></div>
+                <p class="desc">Explore the galaxy and fight for survival.</p>
+                <div class="price-box">
+                  <span class="discount">-30%</span>
+                  <span class="old-price">$29.99</span>
+                  <span class="new-price">$20.99</span>
+                </div>
+                <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+            </article>
+
+            <article class="slide">
+              <img src="images/featured-2.svg" alt="Game 2" class="slide-img">
+              <div class="slide-info">
+                <h3 class="game-title">Shadow Kingdom</h3>
+                <div class="tags"><span class="tag">RPG</span><span class="tag">Fantasy</span></div>
+                <p class="desc">A huge open world full of secrets.</p>
+                <div class="price-box">
+                  <span class="new-price">$39.99</span>
+                </div>
+                <button class="btn btn-primary add-to-cart">Add to Cart</button>
+              </div>
+            </article>
+          </div>
+
+          <button class="slider-btn next" id="nextBtn" aria-label="Next">&#10095;</button>
+          <div class="slider-dots" id="sliderDots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CATEGORIES ============ -->
+    <section class="categories" id="categories">
+      <div class="container">
+        <h2 class="section-title">Browse by Category</h2>
+        <ul class="category-list">
+          <li><button class="category-btn active" data-category="all">All</button></li>
+          <li><button class="category-btn" data-category="action">Action</button></li>
+          <li><button class="category-btn" data-category="rpg">RPG</button></li>
+          <li><button class="category-btn" data-category="strategy">Strategy</button></li>
+          <li><button class="category-btn" data-category="sports">Sports</button></li>
+          <li><button class="category-btn" data-category="indie">Indie</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SPECIAL DEALS ============ -->
+    <section class="deals" id="deals">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Special Offers</h2>
+          <div class="countdown" id="countdown">Ends in: <span id="timer">00:00:00</span></div>
+        </div>
+
+        <div class="games-grid" id="dealsGrid">
+          <article class="game-card" data-category="action" data-id="1">
+            <img src="images/game-1.svg" alt="Game" class="card-img">
+            <div class="card-body">
+              <h3 class="game-title">Turbo Drift</h3>
+              <div class="tags"><span class="tag">Racing</span></div>
+              <div class="price-box">
+                <span class="discount">-50%</span>
+                <span class="old-price">$19.99</span>
+                <span class="new-price">$9.99</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                <button class="btn btn-ghost add-to-wishlist" aria-label="Add to wishlist">&#9825;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-category="rpg" data-id="2">
+            <img src="images/game-2.svg" alt="Game" class="card-img">
+            <div class="card-body">
+              <h3 class="game-title">Dragon's Oath</h3>
+              <div class="tags"><span class="tag">RPG</span></div>
+              <div class="price-box">
+                <span class="discount">-25%</span>
+                <span class="old-price">$40.00</span>
+                <span class="new-price">$30.00</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                <button class="btn btn-ghost add-to-wishlist" aria-label="Add to wishlist">&#9825;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-category="strategy" data-id="3">
+            <img src="images/game-3.svg" alt="Game" class="card-img">
+            <div class="card-body">
+              <h3 class="game-title">Empire Command</h3>
+              <div class="tags"><span class="tag">Strategy</span></div>
+              <div class="price-box">
+                <span class="new-price">$24.99</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                <button class="btn btn-ghost add-to-wishlist" aria-label="Add to wishlist">&#9825;</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="game-card" data-category="indie" data-id="4">
+            <img src="images/game-4.svg" alt="Game" class="card-img">
+            <div class="card-body">
+              <h3 class="game-title">Pixel Garden</h3>
+              <div class="tags"><span class="tag">Indie</span><span class="tag">Relaxing</span></div>
+              <div class="price-box">
+                <span class="free">Free</span>
+              </div>
+              <div class="card-actions">
+                <button class="btn btn-primary add-to-cart">Get</button>
+                <button class="btn btn-ghost add-to-wishlist" aria-label="Add to wishlist">&#9825;</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEW & TRENDING (list + sidebar) ============ -->
+    <section class="new-releases" id="new">
+      <div class="container two-cols">
+
+        <div class="col-main">
+          <h2 class="section-title">New &amp; Trending</h2>
+          <ul class="game-list" id="gameList">
+            <li class="game-row">
+              <img src="images/thumb-1.svg" alt="" class="thumb">
+              <div class="row-info">
+                <h3 class="game-title">Iron Frontier</h3>
+                <div class="tags"><span class="tag">Action</span></div>
+              </div>
+              <span class="release-date">Dec 2026</span>
+              <span class="new-price">$14.99</span>
+            </li>
+            <li class="game-row">
+              <img src="images/thumb-2.svg" alt="" class="thumb">
+              <div class="row-info">
+                <h3 class="game-title">Moonlight Tavern</h3>
+                <div class="tags"><span class="tag">Indie</span></div>
+              </div>
+              <span class="release-date">Nov 2026</span>
+              <span class="new-price">$9.99</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="col-side" id="filters">
+          <h3 class="side-title">Filters</h3>
+
+          <div class="filter-group">
+            <h4>Price</h4>
+            <input type="range" id="priceRange" min="0" max="100" value="100">
+            <output id="priceOutput">$100</output>
+          </div>
+
+          <div class="filter-group">
+            <h4>Platform</h4>
+            <label><input type="checkbox" name="platform" value="windows"> Windows</label>
+            <label><input type="checkbox" name="platform" value="mac"> macOS</label>
+            <label><input type="checkbox" name="platform" value="linux"> Linux</label>
+          </div>
+
+          <div class="filter-group">
+            <h4>Sort by</h4>
+            <select id="sortSelect">
+              <option value="popular">Most Popular</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="newest">Newest</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary" id="applyFilters">Apply</button>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ============ COMMUNITY ============ -->
+    <section class="community" id="community">
+      <div class="container">
+        <h2 class="section-title">Community</h2>
+        <div class="community-grid">
+          <div class="community-card">
+            <h3>Reviews</h3>
+            <p>Read what other players think.</p>
+            <a href="#" class="btn btn-ghost">Browse</a>
+          </div>
+          <div class="community-card">
+            <h3>Forums</h3>
+            <p>Discuss games and get help.</p>
+            <a href="#" class="btn btn-ghost">Join</a>
+          </div>
+          <div class="community-card">
+            <h3>Workshop</h3>
+            <p>Share mods and creations.</p>
+            <a href="#" class="btn btn-ghost">Explore</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ CART SIDEBAR ============ -->
+  <aside class="cart-panel" id="cartPanel" aria-hidden="true">
+    <div class="cart-head">
+      <h3>Your Cart</h3>
+      <button class="btn btn-icon" id="closeCart" aria-label="Close cart">&times;</button>
+    </div>
+    <ul class="cart-items" id="cartItems"></ul>
+    <div class="cart-foot">
+      <div class="cart-total">Total: <span id="cartTotal">$0.00</span></div>
+      <button class="btn btn-primary" id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <!-- ============ LOGIN MODAL ============ -->
+  <div class="modal" id="loginModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeLogin" aria-label="Close">&times;</button>
+      <h3>Sign in to Pixelora</h3>
+      <form id="loginForm">
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+        <label for="password">Password</label>
+        <input type="password" id="password" required>
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+    </div>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <a href="#top" class="logo">Pixelora</a>
+        <p>Your digital game store.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Store</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Deals</a></li>
+          <li><a href="#">Gift Cards</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Refunds</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Newsletter</h4>
+        <form id="newsletterForm">
+          <input type="email" placeholder="Your email" required>
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Pixelora. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
